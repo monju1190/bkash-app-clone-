@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_gray_bg"
+    tools:context=".HomeActivity">
+
+    <!-- Top Pink Header with Curve -->
+    <View
+        android:id="@+id/viewTopBg"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:background="@drawable/bg_header_pink"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- User & Search Section -->
+    <ImageView
+        android:id="@+id/ivProfile"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="32dp"
+        android:background="@drawable/circle_white"
+        android:padding="2dp"
+        android:src="@drawable/ic_launcher_foreground"
+        app:tint="@color/bkash_pink"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvUserName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:text="Monjur Ahmed"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toEndOf="@id/ivProfile"
+        app:layout_constraintTop_toTopOf="@id/ivProfile" />
+
+    <!-- Balance Pill -->
+    <FrameLayout
+        android:id="@+id/flBalance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_pill_white"
+        android:paddingHorizontal="4dp"
+        android:paddingVertical="4dp"
+        app:layout_constraintStart_toStartOf="@id/tvUserName"
+        app:layout_constraintTop_toBottomOf="@id/tvUserName">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="8dp"
+                android:src="@android:drawable/stat_sys_warning"
+                app:tint="@color/bkash_pink" />
+
+            <TextView
+                android:id="@+id/tvBalance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tap for Balance"
+                android:textColor="@color/bkash_pink"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Top Right Icons with Proper IDs -->
+    <ImageView
+        android:id="@+id/ivMenu"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="32dp"
+        android:src="@drawable/ic_bkash_logo"
+        app:tint="@color/bkash_pink"
+        android:background="@drawable/circle_white"
+        android:padding="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/ivSearch"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="32dp"
+        android:src="@android:drawable/ic_menu_search"
+        app:tint="@color/black"
+        android:background="@drawable/circle_white"
+        android:padding="8dp"
+        app:layout_constraintEnd_toStartOf="@id/ivMenu"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Main Content Area -->
+    <!-- Removed fillViewport=true which might force expansion weirdly if content is small, but kept for scroll -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintTop_toBottomOf="@id/flBalance">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
+
+            <!-- Card for Services Grid -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/white">
+
+                <!-- Using FrameLayout for Floating Layering -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <!-- Content Layer -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp"
+                        android:paddingBottom="120dp"> <!-- Extra padding for floating button -->
+
+                        <!-- Main Grid -->
+                        <GridLayout
+                            android:id="@+id/glServices"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:columnCount="4"
+                            android:rowCount="2"
+                            android:alignmentMode="alignMargins"
+                            android:columnOrderPreserved="false"
+                            android:useDefaultMargins="false">
+                            
+                            <include layout="@layout/item_service" android:id="@+id/srvSendMoney" android:layout_columnWeight="1"/>
+                            <include layout="@layout/item_service" android:id="@+id/srvRecharge" android:layout_columnWeight="1"/>
+                            <include layout="@layout/item_service" android:id="@+id/srvCashOut" android:layout_columnWeight="1"/>
+                            <include layout="@layout/item_service" android:id="@+id/srvPayment" android:layout_columnWeight="1"/>
+                            
+                            <include layout="@layout/item_service" android:id="@+id/srvAddMoney" android:layout_columnWeight="1"/>
+                            <include layout="@layout/item_service" android:id="@+id/srvPayBill" android:layout_columnWeight="1"/>
+                            <include layout="@layout/item_service" android:id="@+id/srvSavings" android:layout_columnWeight="1"/>
+                            <include layout="@layout/item_service" android:id="@+id/srvLoan" android:layout_columnWeight="1"/>
+                        </GridLayout>
+
+                        <!-- Expanded Grid -->
+                        <GridLayout
+                            android:id="@+id/glServicesExpanded"
+                            android:visibility="gone"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:columnCount="4"
+                            android:alignmentMode="alignMargins"
+                            android:columnOrderPreserved="false"
+                            android:useDefaultMargins="false">
+                            
+                            <include layout="@layout/item_service" android:id="@+id/srvInsurance" android:layout_columnWeight="1"/>
+                            <include layout="@layout/item_service" android:id="@+id/srvBank" android:layout_columnWeight="1"/>
+                            <include layout="@layout/item_service" android:id="@+id/srvEdu" android:layout_columnWeight="1"/>
+                            <include layout="@layout/item_service" android:id="@+id/srvMicro" android:layout_columnWeight="1"/>
+                            
+                            <include layout="@layout/item_service" android:id="@+id/srvToll" android:layout_columnWeight="1"/>
+                            <include layout="@layout/item_service" android:id="@+id/srvRequestMoney" android:layout_columnWeight="1"/>
+                            <include layout="@layout/item_service" android:id="@+id/srvRemit" android:layout_columnWeight="1"/>
+                            <include layout="@layout/item_service" android:id="@+id/srvDonation" android:layout_columnWeight="1"/>
+                        </GridLayout>
+                    </LinearLayout>
+
+                    <!-- Gradient Blur -->
+                    <View
+                        android:id="@+id/viewGradient"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_gravity="bottom"
+                        android:background="@drawable/bg_gradient_white_fade"
+                        android:rotation="180"/>
+                    
+             <TextView
+                android:id="@+id/tvSeeMore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="8dp"
+                android:gravity="center"
+                android:text="See More"
+                android:textColor="@color/bkash_pink"
+                android:textStyle="bold"
+                android:background="@drawable/rounded_pill_white"
+                android:elevation="6dp"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="8dp"
+                app:drawableEndCompat="@drawable/ic_arrow_down"
+                android:drawableTint="@color/bkash_pink"/>
+                </FrameLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Offer Slider Section -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="8dp"
+                app:cardBackgroundColor="#FFFFFF">
+                 <include layout="@layout/item_offer_banner"/>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Quick Features -->
+             <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:text="Quick Features"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="16sp"/>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:clipToPadding="false"
+                android:layout_marginTop="8dp"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                     <include layout="@layout/item_quick_contact"/>
+                     <include layout="@layout/item_quick_contact"/>
+                     <include layout="@layout/item_quick_contact"/>
+                     <include layout="@layout/item_quick_contact"/>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Custom Bottom Navigation -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:background="#FFFFFF"
+        android:elevation="16dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_generic_placeholder"
+                app:tint="@color/bkash_pink"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Home"
+                android:textSize="12sp"
+                android:textColor="@color/bkash_pink"/>
+        </LinearLayout>
+
+         <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_generic_placeholder"
+                app:tint="@color/gray_text"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="My bKash"
+                android:textSize="12sp"
+                android:textColor="@color/gray_text"/>
+        </LinearLayout>
+        
+        <!-- QR Scan Center -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+             <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_camera"
+                app:tint="@color/gray_text" 
+                android:background="@drawable/rounded_outline_pink"
+                android:padding="8dp"/>
+             <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Scan QR"
+                android:layout_marginTop="2dp"
+                android:textSize="12sp"
+                android:textColor="@color/gray_text"/>
+        </LinearLayout>
+
+         <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+             <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@android:drawable/ic_dialog_email"
+                app:tint="@color/gray_text"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Inbox"
+                android:textSize="12sp"
+                android:textColor="@color/gray_text"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

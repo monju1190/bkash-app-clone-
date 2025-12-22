@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">bkash-app</string>
+    <string name="bangla">বাংলা</string>
+    <string name="log_in">Log In</string>
+    <string name="to_your_bkash_account">to your bKash account</string>
+    <string name="account_number_label">Account Number</string>
+    <string name="dummy_account_number">01700000000</string>
+    <string name="bkash_pin_label">bKash PIN</string>
+    <string name="enter_bkash_pin">Enter bKash PIN</string>
+    <string name="forgot_pin">Forgot bKash PIN?</string>
+</resources>
