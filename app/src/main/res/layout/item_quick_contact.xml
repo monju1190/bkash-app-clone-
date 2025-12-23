@@ -16,18 +16,21 @@
         android:padding="8dp">
 
         <ImageView
+            android:id="@+id/ivContactIcon"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:src="@drawable/ic_launcher_foreground"
-            app:tint="@color/bkash_pink"/>
+            android:src="@drawable/ic_launcher_foreground"/>
         
         <TextView
+            android:id="@+id/tvContactName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:text="0197725..."
             android:textSize="12sp"
-            android:textColor="@color/black"/>
+            android:textColor="@color/black"
+            android:maxLines="1"
+            android:ellipsize="end"/>
     </LinearLayout>
 
 </androidx.cardview.widget.CardView>

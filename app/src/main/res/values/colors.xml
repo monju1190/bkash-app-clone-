@@ -6,4 +6,10 @@
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="light_gray_bg">#F5F5F5</color>
+    <color name="card_orange_pastel">#FFF8E5</color>
+    <color name="card_teal_pastel">#E5F9F6</color>
+    <color name="card_yellow_pastel">#F9FBE7</color>
+    <color name="slider_dot_pill">#80000000</color>
+    <color name="slider_dot_active">#FFFFFF</color>
+    <color name="slider_dot_inactive">#B3FFFFFF</color>
 </resources>
